@@ -28,47 +28,42 @@ export function ResourceCard({ resource }: ResourceCardProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
         >
-          <Card className="group cursor-pointer border-2 p-5 transition-all hover:border-primary/50 hover:shadow-md">
-            <div className="space-y-3">
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-lg font-semibold leading-tight group-hover:text-primary">
-                  {resource.name}
-                </h3>
-                <Badge variant="secondary" className="shrink-0 text-xs">
-                  {resource.category}
-                </Badge>
+          <div className="group cursor-pointer p-4 transition-all hover:scale-105">
+            <div className="bg-background border rounded-lg p-4 h-full flex flex-col justify-between min-h-[200px]">
+              <div className="space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-semibold text-sm leading-tight group-hover:text-primary line-clamp-2">
+                    {resource.name}
+                  </h3>
+                </div>
+
+                <p className="line-clamp-3 text-xs text-muted-foreground">
+                  {resource.description}
+                </p>
               </div>
 
-              <p className="line-clamp-2 text-sm text-muted-foreground">
-                {resource.description}
-              </p>
-
-              {resource.tags && resource.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {resource.tags.slice(0, 3).map((tag) => (
-                    <Badge
-                      key={tag}
-                      variant="outline"
-                      className="text-xs font-normal"
-                    >
-                      {tag}
-                    </Badge>
-                  ))}
-                  {resource.tags.length > 3 && (
-                    <Badge variant="outline" className="text-xs font-normal">
-                      +{resource.tags.length - 3}
-                    </Badge>
-                  )}
-                </div>
-              )}
-
-              {resource.subcategory && (
-                <p className="text-xs text-muted-foreground">
-                  {resource.subcategory}
-                </p>
-              )}
+              <div className="mt-auto pt-3">
+                {resource.tags && resource.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-1">
+                    {resource.tags.slice(0, 2).map((tag) => (
+                      <Badge
+                        key={tag}
+                        variant="outline"
+                        className="text-xs font-normal"
+                      >
+                        {tag}
+                      </Badge>
+                    ))}
+                    {resource.tags.length > 2 && (
+                      <Badge variant="outline" className="text-xs font-normal">
+                        +{resource.tags.length - 2}
+                      </Badge>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
-          </Card>
+          </div>
         </motion.div>
       </DialogTrigger>
 

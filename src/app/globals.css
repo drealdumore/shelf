@@ -58,4 +58,7 @@
   body {
     @apply bg-background text-foreground;
   }
+  .font-heading {
+    font-family: 'Sora', 'Inter', system-ui, sans-serif;
+  }
 }
