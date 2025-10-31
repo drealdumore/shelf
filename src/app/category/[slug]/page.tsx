@@ -6,6 +6,9 @@ import { createClient } from "@/lib/supabase/client";
 import type { Resource, Category } from "@/lib/types/database";
 import { motion } from "framer-motion";
 import { notFound } from "next/navigation";
+import { AddResourceModal } from "@/components/add-resource-modal";
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-react";
 
 const categoryInfo: Record<Category, { title: string; description: string }> = {
   Frontend: {
@@ -121,16 +124,16 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         )}
       </div>
 
-      <div className="mt-16 text-center md:mt-20">
+      <div className="mt-16 mb-12 text-center md:mt-20">
         <h2 className="mb-6 font-heading text-3xl/[1.1] text-foreground">
           Didn't find what you were looking for?
         </h2>
-        <a
-          href="/add"
-          className="inline-flex items-center justify-center gap-2 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 h-9 px-4 py-2 rounded-full"
-        >
-          <span className="text-primary-foreground">Add Resource</span>
-        </a>
+        <AddResourceModal>
+          <Button className="gap-2 rounded-full">
+            <Plus className="h-4 w-4" />
+            Add Resource
+          </Button>
+        </AddResourceModal>
       </div>
     </main>
   );

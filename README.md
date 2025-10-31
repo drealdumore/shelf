@@ -1,15 +1,16 @@
-[](url)# DevVault
+# DevLibrary
 
 A sleek, minimal web application where developers can discover and share useful resources — curated by category and reviewed by an admin.
 
 ## Features
 
 - 🎨 **Modern Design**: Clean, borderful UI with soft shadows and muted neutral colors
-- 🌓 **Dark Mode**: Toggle between light and dark themes
+- 🌙 **Dark Theme**: Sleek dark interface optimized for developer workflows
 - 📚 **Categorized Resources**: Browse resources by Frontend, Backend, Fullstack, DevOps, Design, Tools, and Learning
 - ✨ **Smooth Animations**: Powered by Framer Motion
 - 🔐 **Admin Dashboard**: Curate and manage resources with authentication
 - 📱 **Responsive**: Works beautifully on all devices
+- 🚀 **Modal Interface**: Quick resource submission without page navigation
 
 ## Tech Stack
 
@@ -102,7 +103,7 @@ A sleek, minimal web application where developers can discover and share useful 
 1. **Browse Resources**: View all approved resources on the home page
 2. **Filter by Category**: Click category tabs to filter resources
 3. **View Details**: Click any resource card to see full details
-4. **Add Resource**: Click "Add Resource" to submit a new resource for review
+4. **Add Resource**: Click "Add Resource" to open a modal and submit new resources for review
 
 ### For Admins
 
@@ -116,15 +117,15 @@ A sleek, minimal web application where developers can discover and share useful 
 ## Project Structure
 
 ```
-devvault/
+devlibrary/
 ├── src/
 │   ├── app/
 │   │   ├── admin/          # Admin dashboard
-│   │   ├── add/            # Add resource page
 │   │   └── page.tsx        # Home page
 │   ├── components/
 │   │   ├── ui/             # shadcn components (customized)
 │   │   ├── header.tsx      # App header
+│   │   ├── add-resource-modal.tsx # Add resource modal
 │   │   ├── resource-card.tsx
 │   │   ├── category-filter.tsx
 │   │   └── theme-provider.tsx
@@ -144,7 +145,7 @@ Edit `src/app/globals.css` to change the color scheme. The app uses CSS variable
 
 Edit the `categories` array in:
 - `src/lib/types/database.ts`
-- `src/app/add/page.tsx`
+- `src/components/add-resource-modal.tsx`
 - `src/app/admin/page.tsx`
 
 ## Deployment

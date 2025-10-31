@@ -81,7 +81,7 @@ export default function Home() {
       </div>
 
       {/* Newsletter Section */}
-      <div className="dark relative overflow-hidden rounded-xl bg-zinc-900 px-4 py-14 sm:px-8">
+      {/* <div className="dark relative overflow-hidden rounded-xl bg-zinc-900 px-4 py-14 sm:px-8">
         <svg className="absolute top-0 left-0 -translate-x-1/2" xmlns="http://www.w3.org/2000/svg" width="267" height="268" fill="none" aria-hidden="true">
           <g filter="url(#_r_j8_a)" style={{mixBlendMode: 'plus-lighter'}}>
             <path fill="#fff" fillOpacity=".48" d="M189 76.284 242.642 24 189 83.753v19.691l-8.148-6.11L24 244 176.099 89.864v-13.58H189 Z" />
@@ -136,7 +136,7 @@ export default function Home() {
             </div>
           </form>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,11 +16,19 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { createClient } from "@/lib/supabase/client";
-import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { X } from "lucide-react";
 import type { Category } from "@/lib/types/database";
+import {
+  SimpleKitModal,
+  SimpleKitModalTrigger,
+  SimpleKitModalContent,
+  SimpleKitModalHeader,
+  SimpleKitModalTitle,
+  SimpleKitModalBody,
+  SimpleKitModalFooter,
+  SimpleKitModalClose,
+} from "@/components/ui/simple-kit-modal";
 
 const categories: Category[] = [
   "Frontend",
@@ -53,12 +60,16 @@ const resourceSchema = z.object({
 
 type ResourceForm = z.infer<typeof resourceSchema>;
 
-export default function AddResourcePage() {
+interface AddResourceModalProps {
+  children: React.ReactNode;
+}
+
+export function AddResourceModal({ children }: AddResourceModalProps) {
+  const [open, setOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [tags, setTags] = useState<string[]>([]);
   const [tagInput, setTagInput] = useState("");
-  const router = useRouter();
 
   const {
     register,
@@ -94,7 +105,8 @@ export default function AddResourcePage() {
       setTags([]);
 
       setTimeout(() => {
-        router.push("/");
+        setOpen(false);
+        setSuccess(false);
       }, 2000);
     } catch (error) {
       console.error("Error submitting resource:", error);
@@ -116,23 +128,16 @@ export default function AddResourcePage() {
   };
 
   return (
-    <div className="container max-w-2xl py-8">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="mb-8 space-y-2">
-          <h1 className="font-display text-4xl font-bold tracking-tight">
-            Add Resource
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            Submit a developer resource for review. Once approved, it will
-            appear on the main page.
+    <SimpleKitModal open={open} onOpenChange={setOpen}>
+      <SimpleKitModalTrigger asChild>{children}</SimpleKitModalTrigger>
+      <SimpleKitModalContent>
+        <SimpleKitModalHeader>
+          <SimpleKitModalTitle>Submit a Developer Resource</SimpleKitModalTitle>
+          <p className="text-sm text-muted-foreground text-center mt-2">
+            Share a developer tool or resource you find useful. If approved, it will appear in the main collection. Please limit submissions to 5 per day.
           </p>
-        </div>
-
-        <Card className="border-2 p-6">
+        </SimpleKitModalHeader>
+        <SimpleKitModalBody>
           {success ? (
             <div className="py-12 text-center space-y-4">
               <div className="mx-auto h-12 w-12 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
@@ -154,7 +159,7 @@ export default function AddResourcePage() {
                 Resource Submitted!
               </h3>
               <p className="text-muted-foreground">
-                Your resource has been submitted for review. Redirecting...
+                Your resource has been submitted for review.
               </p>
             </div>
           ) : (
@@ -280,14 +285,21 @@ export default function AddResourcePage() {
                   </div>
                 )}
               </div>
-
-              <Button type="submit" className="w-full" disabled={submitting}>
-                {submitting ? "Submitting..." : "Submit Resource"}
-              </Button>
             </form>
           )}
-        </Card>
-      </motion.div>
-    </div>
+        </SimpleKitModalBody>
+        {!success && (
+          <SimpleKitModalFooter>
+            <Button
+              onClick={handleSubmit(onSubmit)}
+              className="w-full"
+              disabled={submitting}
+            >
+              {submitting ? "Submitting..." : "Submit Resource"}
+            </Button>
+          </SimpleKitModalFooter>
+        )}
+      </SimpleKitModalContent>
+    </SimpleKitModal>
   );
 }
