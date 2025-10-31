@@ -28,38 +28,44 @@ export function ResourceCard({ resource }: ResourceCardProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
         >
-          <div className="group cursor-pointer p-4 transition-all hover:scale-105">
-            <div className="bg-background border rounded-lg p-4 h-full flex flex-col justify-between min-h-[200px]">
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-semibold text-sm leading-tight group-hover:text-primary line-clamp-2">
-                    {resource.name}
-                  </h3>
+          <div className="group cursor-pointer p-6 transition-all hover:bg-muted/50 rounded-lg">
+            <div className="space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="font-semibold text-base leading-tight group-hover:text-primary">
+                  {resource.name}
+                </h3>
+                <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="w-2 h-2 rounded-full bg-green-500"></div>
                 </div>
-
-                <p className="line-clamp-3 text-xs text-muted-foreground">
-                  {resource.description}
-                </p>
               </div>
 
-              <div className="mt-auto pt-3">
+              <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                {resource.description}
+              </p>
+
+              <div className="flex items-center justify-between">
                 {resource.tags && resource.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1">
-                    {resource.tags.slice(0, 2).map((tag) => (
-                      <Badge
+                  <div className="flex flex-wrap gap-1.5">
+                    {resource.tags.slice(0, 3).map((tag) => (
+                      <span
                         key={tag}
-                        variant="outline"
-                        className="text-xs font-normal"
+                        className="px-2 py-1 text-xs bg-muted rounded-md text-muted-foreground"
                       >
                         {tag}
-                      </Badge>
+                      </span>
                     ))}
-                    {resource.tags.length > 2 && (
-                      <Badge variant="outline" className="text-xs font-normal">
-                        +{resource.tags.length - 2}
-                      </Badge>
+                    {resource.tags.length > 3 && (
+                      <span className="px-2 py-1 text-xs bg-muted rounded-md text-muted-foreground">
+                        +{resource.tags.length - 3}
+                      </span>
                     )}
                   </div>
+                )}
+                
+                {resource.subcategory && (
+                  <span className="text-xs text-muted-foreground bg-muted/50 px-2 py-1 rounded-md">
+                    {resource.subcategory}
+                  </span>
                 )}
               </div>
             </div>

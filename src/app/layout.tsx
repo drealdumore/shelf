@@ -17,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="dark">
       <head>
         <Script
           crossOrigin="anonymous"
@@ -25,7 +25,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased font-sans">
-        <ThemeProvider defaultTheme="light">
+        <ThemeProvider defaultTheme="dark">
           <ClientBody>
             <Header />
             <main className="min-h-[calc(100vh-4rem)] pb-16">{children}</main>
