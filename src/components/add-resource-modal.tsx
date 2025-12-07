@@ -146,6 +146,7 @@ export function AddResourceModal({ children }: AddResourceModalProps) {
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
+                  aria-label="Success checkmark"
                 >
                   <path
                     strokeLinecap="round"
